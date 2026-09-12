@@ -4,7 +4,7 @@ from .. import g
 from ..components import MapShape, Tiles
 from ..tiles import TILE_DATA
 
-from ..vector import vector_from_tuple
+from ..direction import direction_from_tuple
 from ..components import Position, Graphic
 
 
@@ -37,7 +37,7 @@ def render_map(screen_shape: tuple[int, int]):
 
     # Render entities
 
-    rendered_offset = vector_from_tuple(camera_ij, ij=True)
+    rendered_offset = direction_from_tuple(camera_ij, ij=True)
 
     for entity in g.registry.Q.all_of(components=[Position, Graphic]):
         rendered_pos = entity.components[Position] - rendered_offset

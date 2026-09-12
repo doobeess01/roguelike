@@ -5,7 +5,7 @@ if TYPE_CHECKING:
 
 import numpy as np
 
-from .vector import Vector
+from .direction import Direction
 
 
 class Position:
@@ -20,16 +20,16 @@ class Position:
     def __hash__(self) -> int:
         return hash((self.x, self.y, self.map_))
     def __add__(self, other: Any):
-        if isinstance(other, Vector):
+        if isinstance(other, Direction):
             return Position(self.x+other.x, self.y+other.y, self.map_)
         if isinstance(other, Position):
-            return Vector(self.x+other.x, self.y+other.y)
+            return Direction(self.x+other.x, self.y+other.y)
         return NotImplemented
     def __sub__(self, other: Any):
-        if isinstance(other, Vector):
+        if isinstance(other, Direction):
             return Position(self.x-other.x, self.y-other.y, self.map_)
         if isinstance(other, Position):
-            return Vector(self.x-other.x, self.y-other.y)
+            return Direction(self.x-other.x, self.y-other.y)
         return NotImplemented
     @property
     def ij(self):

@@ -14,7 +14,7 @@ SCREEN_WIDTH, SCREEN_HEIGHT = 80, 50
 def draw():
     g.console.clear()
     g.state_manager.state.draw()
-    g.context.present(g.console)
+    g.context.present(g.console, keep_aspect=True)
 
 
 def main() -> None:

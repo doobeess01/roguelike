@@ -4,7 +4,7 @@ from .. import g
 from ..state import State
 from ..action import Action
 from ..actions import Move, Wait, Melee
-from ..vector import Vector
+from ..direction import Direction
 from ..player_do import PlayerDo 
 from .rendering import main_game_render
 
@@ -15,7 +15,7 @@ class ActionDispatch:
 
 
 class Bump(ActionDispatch):
-    def __init__(self, direction: Vector):
+    def __init__(self, direction: Direction):
         self.direction = direction
 
     def __call__(self):
@@ -38,14 +38,14 @@ class Game(State):
         }
         self.actions = {action_str: PlayerDo(action) for action_str, action in playerdo_actions.items()} | {
             # State actions that don't use PlayerDo
-            Game.MOVE('north'): Bump(Vector(0,-1)),
-            Game.MOVE('northeast'): Bump(Vector(1,-1)),
-            Game.MOVE('east'): Bump(Vector(1,0)),
-            Game.MOVE('southeast'): Bump(Vector(1,1)),
-            Game.MOVE('south'): Bump(Vector(0,1)),
-            Game.MOVE('southwest'): Bump(Vector(-1,1)),
-            Game.MOVE('west'): Bump(Vector(-1,0)),
-            Game.MOVE('northwest'): Bump(Vector(-1,-1)),
+            Game.MOVE('north'): Bump(Direction(0,-1)),
+            Game.MOVE('northeast'): Bump(Direction(1,-1)),
+            Game.MOVE('east'): Bump(Direction(1,0)),
+            Game.MOVE('southeast'): Bump(Direction(1,1)),
+            Game.MOVE('south'): Bump(Direction(0,1)),
+            Game.MOVE('southwest'): Bump(Direction(-1,1)),
+            Game.MOVE('west'): Bump(Direction(-1,0)),
+            Game.MOVE('northwest'): Bump(Direction(-1,-1)),
         }
 
     def update(self):

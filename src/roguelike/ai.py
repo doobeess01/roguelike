@@ -8,7 +8,7 @@ import random
 from . import g
 from .action import Action
 from .actions import Move, Melee, Wait
-from .vector import Vector
+from .direction import Direction
 from .pathfinding import find_path_to
 from .components import Position
 from .tags import IsHostile
@@ -30,7 +30,7 @@ def ai_choose_action(actor: Entity) -> Action:
                     action = Move(direction)
 
     else:
-        possible_movements = [Vector(x, y) for x in (-1,0,1) for y in (-1,0,1) if (x,y) != (0,0)]
+        possible_movements = [Direction(x, y) for x in (-1,0,1) for y in (-1,0,1) if (x,y) != (0,0)]
 
         while len(possible_movements) > 0:
             direction = random.choice(possible_movements)
