@@ -28,6 +28,6 @@ class MessageLog:
                 return
         self.messages.append(message)
 
-    def get_messages(self, rows: int):
+    def get_latest_messages(self, rows: int):
         n_messages = len(self.messages)
         return self.messages[n_messages-rows:] if rows < n_messages else self.messages

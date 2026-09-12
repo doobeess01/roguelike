@@ -5,6 +5,7 @@ from .menu import Menu, MenuOption
 from ..text import Text
 from .. import state_id
 from ..state_transitions import SwitchState
+from ..ui_constants import CONSOLE_WIDTH
 
 
 class MainMenu(Menu):
@@ -16,7 +17,7 @@ class MainMenu(Menu):
         super().__init__(options)
 
     def draw(self):
-        g.console.print(0,2,'-- I N D E V    R L --', width=80, alignment=tcod.constants.CENTER)
+        g.console.print(0,2,'-- I N D E V    R L --', width=CONSOLE_WIDTH, alignment=tcod.constants.CENTER)
 
         options_x = 3
         options_y = 7

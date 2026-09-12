@@ -6,9 +6,7 @@ from . import states
 from .handle_tcod_event import handle_tcod_event
 from .event_bus_init import get_event_bus
 from .world_init import initialize_world
-
-
-SCREEN_WIDTH, SCREEN_HEIGHT = 80, 50
+from .ui_constants import CONSOLE_WIDTH, CONSOLE_HEIGHT
 
 
 def draw():
@@ -18,7 +16,7 @@ def draw():
 
 
 def main() -> None:
-    g.console = tcod.console.Console(SCREEN_WIDTH, SCREEN_HEIGHT)
+    g.console = tcod.console.Console(CONSOLE_WIDTH, CONSOLE_HEIGHT)
 
     tileset = tcod.tileset.load_tilesheet("src/roguelike/assets/Alloy_curses_12x12.png", 16, 16, tcod.tileset.CHARMAP_CP437)
 
