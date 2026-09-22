@@ -1,7 +1,7 @@
 from tcod.event import KeySym as K
 
 from .state import State
-from .states import Game, Menu
+from .states import Game, Menu, Popup
 
 def get_keybindings(state: State) -> dict[str, str]:
     keybindings_sets = (KEYBINDINGS[state_type] for state_type in type(state).__mro__ if state_type in KEYBINDINGS)
@@ -34,6 +34,14 @@ for direction, syms in DIRECTIONS_TO_KEYSYMS.items():
 KEYBINDINGS: dict[type[State], dict[str, str]] = {}
 
 
+KEYBINDINGS[Game] = {
+    name(K.PERIOD): Game.WAIT,
+    name(K.I): Game.VIEW_INVENTORY,
+}
+# Add movement keybindings
+KEYBINDINGS[Game] |= {sym: Game.MOVE(direction) for sym, direction in KEYNAMES_TO_DIRECTIONS.items()}
+
+
 KEYBINDINGS[Menu] = {
     name(K.UP): Menu.CURSOR_UP,
     name(K.DOWN): Menu.CURSOR_DOWN,
@@ -41,8 +49,7 @@ KEYBINDINGS[Menu] = {
 }
 
 
-KEYBINDINGS[Game] = {
-    name(K.PERIOD): Game.WAIT,
+KEYBINDINGS[Popup] = {
+    name(K.ESCAPE): Popup.EXIT,
 }
-# Add movement keybindings
-KEYBINDINGS[Game] |= {sym: Game.MOVE(direction) for sym, direction in KEYNAMES_TO_DIRECTIONS.items()}
+

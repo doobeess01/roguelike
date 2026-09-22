@@ -6,6 +6,7 @@ from .state import State
 STATE_FACTORIES: dict[str, type[State]] = {
     state_id.MAIN_MENU: states.MainMenu,
     state_id.GAME: states.Game,
+    state_id.INVENTORY_VIEW: states.InventoryView,
 }
 
 
