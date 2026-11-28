@@ -1,14 +1,19 @@
 from collections.abc import Callable
 
+from .drawable import Drawable
+
 
 class State:
-    actions: dict[str, Callable[[], None]]
+    def __init__(self, actions: dict[str, Callable[[], None]] | None = None, drawable: Drawable | None = None):
+        self.actions = actions or {}
+        self.drawable = drawable
 
     def update(self):
         pass
 
     def draw(self):
-        ...
+        if self.drawable is not None:
+            self.drawable.draw()
 
     def execute_action(self, action_str: str):
         if self.actions.get(action_str, False):

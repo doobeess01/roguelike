@@ -19,11 +19,13 @@ class Menu(State):
     SELECT = 'select'
 
     def __init__(self, options: Iterable[MenuOption]) -> None:
-        self.actions = {
-            Menu.CURSOR_UP: self.move_cursor_up,
-            Menu.CURSOR_DOWN: self.move_cursor_down,
-            Menu.SELECT: self.select,
-        }
+        super().__init__(
+            actions={
+                Menu.CURSOR_UP: self.move_cursor_up,
+                Menu.CURSOR_DOWN: self.move_cursor_down,
+                Menu.SELECT: self.select,
+            }
+        )
         self.options: list[MenuOption] = list(options)
         self.cursor = 0
 
