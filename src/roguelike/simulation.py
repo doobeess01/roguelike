@@ -33,7 +33,8 @@ class Simulation:
         self.schedule.append(actor)
 
     def remove_actor(self, actor: Entity):
-        self.schedule.remove(actor)
+        if actor in self.schedule:
+            self.schedule.remove(actor)
 
     def provide_action(self, action: Action):
         self.pending_action = action

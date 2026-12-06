@@ -17,11 +17,15 @@ context: tcod.context.Context
 state_manager: StateManager
 
 registry: tcod.ecs.Registry
+
 def player() -> tcod.ecs.Entity:
     for entity in registry.Q.all_of(tags=[IsPlayer]):
         return entity
     else:
         raise RuntimeError('No entity with IsPlayer tag!')
+
+def is_player(entity: tcod.ecs.Entity) -> bool:
+    return IsPlayer in entity.tags
 
 event_bus: EventBus
 

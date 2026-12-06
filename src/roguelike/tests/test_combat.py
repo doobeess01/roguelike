@@ -23,10 +23,9 @@ def initialize_globals():
     (4,7,0)
 ])
 def test_basic_damage(hp: int, damage: int, expected_hp_left: int):
-    source = g.registry.new_entity(components={Name: 'source'})
     target = g.registry.new_entity(components={HP: hp, Name: 'target'})
-    g.event_bus.emit(Damage(source, target, damage))
-    g.event_bus.process()
+    g.event_bus.publish(Damage(None, target, damage))
+
     try:
         assert target.components[HP] == expected_hp_left
     except KeyError:
