@@ -11,7 +11,6 @@ def handle_tcod_event(event: Event):
             raise SystemExit
         case KeyDown(sym=sym):
             actions = g.keybindings_handler.get_actions_from_keysym(sym)
-            print(actions)
             for action_str in actions:
                 if action_str in state.actions:
                     state.execute_action(action_str)

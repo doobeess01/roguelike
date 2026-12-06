@@ -36,4 +36,4 @@ class Menu:
         self.options[self.cursor].on_select()
 
     def get_texts(self):
-        return [option.text for option in self.options]
+        return [Text(('> ' if i==self.cursor else '  ') + option.text.text, option.text.fg, option.text.bg) for i, option in enumerate(self.options)]

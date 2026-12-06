@@ -2,7 +2,7 @@ import tcod.ecs
 
 from . import g
 from .components import Position, Graphic, Name, HP, Attack
-from .tags import IsPlayer, IsActor, BlocksMovement, IsHostile
+from .tags import IsPlayer, IsActor, BlocksMovement, IsHostile, IsItem, CarriedBy
 from .map_init import generate_map
 from .simulation import Simulation
 from . import callbacks
@@ -38,6 +38,25 @@ def initialize_world():
         }, 
         tags={IsActor, BlocksMovement, IsHostile}
     )
+
+    # Give the player some useless items
+
+    cool_stick = g.registry.new_entity(
+        components={
+            Name: 'cool stick',
+            Graphic: Graphic(ord('/'),(64,43,0)),
+        },
+        tags={IsItem},
+    )
+    cool_stick.relation_tag[CarriedBy] = player
+    banana = g.registry.new_entity(
+        components={
+            Name: 'banana',
+            Graphic: Graphic(ord('%'),(255,255,0)),
+        },
+        tags={IsItem},
+    )
+    banana.relation_tag[CarriedBy] = player
 
     g.simulation = Simulation()
     g.simulation.add_actor(player)

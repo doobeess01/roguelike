@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from .. import g
@@ -25,11 +26,12 @@ class PopupBox(Drawable):
 
 
 class Popup(CompositeDrawable):
-    def __init__(self, texts: list[Text]):
+    def __init__(self, get_texts: Callable[[], list[Text]]):
+        texts = get_texts()
         texts_max_width = max(len(text.text) for text in texts)
 
         super().__init__([
             MainGame(),
             PopupBox(POPUP_X, POPUP_Y, texts_max_width+2, len(texts)+2),
-            TextBox(texts, POPUP_X+1, POPUP_Y+1),
+            TextBox(get_texts, POPUP_X+1, POPUP_Y+1),
         ])

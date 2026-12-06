@@ -5,6 +5,7 @@ if TYPE_CHECKING:
 
 from . import g
 from .components import Name, Position
+from .tags import IsItem, CarriedBy
 
 
 def get_name(entity: Entity):
@@ -12,3 +13,6 @@ def get_name(entity: Entity):
 
 def get_entities_at(position: Position):
     return g.registry.Q.all_of(tags=[position])
+
+def get_inventory(entity: Entity):
+    return g.registry.Q.all_of(tags=[IsItem], relations=[(CarriedBy, entity)])
