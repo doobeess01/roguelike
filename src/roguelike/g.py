@@ -9,12 +9,15 @@ if TYPE_CHECKING:
     from .event_bus import EventBus
     from .simulation import Simulation
     from .message_log import MessageLog
+    from .keybindings_handler import KeybindingsHandler
 
 
 console: tcod.console.Console
 context: tcod.context.Context
 
 state_manager: StateManager
+
+keybindings_handler: KeybindingsHandler
 
 registry: tcod.ecs.Registry
 

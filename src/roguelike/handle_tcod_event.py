@@ -1,7 +1,6 @@
 from tcod.event import Event, Quit, KeyDown
 
 from . import g
-from .keybindings import get_keybindings
 
 
 def handle_tcod_event(event: Event):
@@ -11,9 +10,10 @@ def handle_tcod_event(event: Event):
         case Quit():
             raise SystemExit
         case KeyDown(sym=sym):
-            keybindings = get_keybindings(state)
-            if (key_name := sym.label.lower()) in keybindings:
-                action_str = keybindings[key_name]
-                state.execute_action(action_str)
+            actions = g.keybindings_handler.get_actions_from_keysym(sym)
+            print(actions)
+            for action_str in actions:
+                if action_str in state.actions:
+                    state.execute_action(action_str)
         case _:
             pass

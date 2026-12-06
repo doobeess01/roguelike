@@ -1,0 +1,49 @@
+{
+    "north": [
+        "up",
+        "8"
+    ],
+    "northeast": [
+        "9"
+    ],
+    "east": [
+        "right",
+        "6"
+    ],
+    "southeast": [
+        "3"
+    ],
+    "south": [
+        "down",
+        "2"
+    ],
+    "southwest": [
+        "1"
+    ],
+    "west": [
+        "left",
+        "4"
+    ],
+    "northwest": [
+        "7"
+    ],
+    "wait": [
+        ".",
+        "5"
+    ],
+    "exit": [
+        "escape"
+    ],
+    "cursor_up": [
+        "up"
+    ],
+    "cursor_down": [
+        "down"
+    ],
+    "select": [
+        "return"
+    ],
+    "open_inventory": [
+        "i"
+    ]
+}

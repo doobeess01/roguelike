@@ -1,7 +1,6 @@
 from collections.abc import Iterable, Callable
 from dataclasses import dataclass
-from ..state import State
-from ..text import Text
+from ...text import Text
 
 
 type OnSelect = Callable[[], None]
@@ -13,21 +12,15 @@ class MenuOption:
     on_select: OnSelect
 
 
-class Menu(State):
-    CURSOR_UP = 'cursor_up'
-    CURSOR_DOWN = 'cursor_down'
-    SELECT = 'select'
-
+class Menu:
     def __init__(self, options: Iterable[MenuOption]) -> None:
-        super().__init__(
-            actions={
-                Menu.CURSOR_UP: self.move_cursor_up,
-                Menu.CURSOR_DOWN: self.move_cursor_down,
-                Menu.SELECT: self.select,
-            }
-        )
         self.options: list[MenuOption] = list(options)
         self.cursor = 0
+        self.actions = {
+            'cursor_up': self.move_cursor_up, 
+            'cursor_down': self.move_cursor_down,
+            'select': self.select,
+        }
 
     def move_cursor_up(self):
         self.cursor -= 1

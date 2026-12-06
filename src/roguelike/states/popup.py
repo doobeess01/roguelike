@@ -5,11 +5,9 @@ from .. import drawables
 
 
 class Popup(State):
-    EXIT = 'exit'
-
     def __init__(self, texts: list[Text]):
         actions = {
-            Popup.EXIT: PopState(),
+            'exit': PopState(),
         }
         drawable = drawables.Popup(texts)
         super().__init__(

@@ -1,20 +1,23 @@
 import tcod.constants
 
 from .. import g
-from .menu import Menu, MenuOption
+from ..state import State
+from .plugins.menu import Menu, MenuOption
 from ..text import Text
 from .. import state_id
 from ..state_transitions import SwitchState
 from ..ui_constants import CONSOLE_WIDTH
 
 
-class MainMenu(Menu):
+class MainMenu(State):
     def __init__(self):
         options: list[MenuOption] = [
             MenuOption(Text('Start Game'), SwitchState(state_id.GAME)),
             MenuOption(Text('Quit'), exit),
         ]
-        super().__init__(options)
+        self.menu = Menu(options)
+
+        super().__init__(self.menu.actions)
 
     def draw(self):
         g.console.print(0,2,'-- I N D E V    R L --', width=CONSOLE_WIDTH, alignment=tcod.constants.CENTER)
@@ -23,8 +26,8 @@ class MainMenu(Menu):
         options_y = 7
         options_spacing = 2
         cursor_text = Text('-> ')
-        for i, option in enumerate(self.options):
-            if i == self.cursor:
+        for i, option in enumerate(self.menu.options):
+            if i == self.menu.cursor:
                 cursor_text.print(options_x, options_y+i*options_spacing)
                 option.text.print(options_x+len(cursor_text.text), options_y+i*options_spacing)
             else:
