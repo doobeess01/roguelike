@@ -13,7 +13,7 @@ def get_event_bus():
     event_bus.subscribe(Message, message.log_message)
 
     event_bus.subscribe(Damage, damage.apply_damage)
-    event_bus.subscribe(Damage, damage.check_death, phase=Phase.OBSERVE, before=any.log_message_if_needed)
+    event_bus.subscribe(Damage, damage.check_death, phase=Phase.REACT)
 
     event_bus.subscribe(Death, death.add_deletion_tag)
 

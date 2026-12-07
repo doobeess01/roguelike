@@ -11,10 +11,19 @@ from .event import Event
 
 
 class Phase(IntEnum):
+    '''Phases for deciding event listener call order.
+    
+    MODIFY listeners modify the event before it executes.
+
+    EXECUTE listeners execute the event.
+
+    OBSERVE listeners update sources of information (e.g. logging a message) without publishing any events that change game state.
+    
+    REACT listeners react to the event, potentially publishing events that change game state (for example, publishing a Death event if an entity that recieved damage is out of HP).'''
     MODIFY = auto()
     EXECUTE = auto()
-    REACT = auto()
     OBSERVE = auto()
+    REACT = auto()
 
 
 Callback = Callable[[Any], None]
