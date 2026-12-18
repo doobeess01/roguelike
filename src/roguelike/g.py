@@ -6,7 +6,6 @@ if TYPE_CHECKING:
     import tcod
     import tcod.ecs
     from .state_manager import StateManager
-    from .event_bus import EventBus
     from .simulation import Simulation
     from .message_log import MessageLog
     from .keybindings_handler import KeybindingsHandler
@@ -29,8 +28,6 @@ def player() -> tcod.ecs.Entity:
 
 def is_player(entity: tcod.ecs.Entity) -> bool:
     return IsPlayer in entity.tags
-
-event_bus: EventBus
 
 simulation: Simulation
 

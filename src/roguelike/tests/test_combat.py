@@ -4,17 +4,15 @@ import tcod.ecs
 
 from .. import g
 from ..simulation import Simulation
-from ..event_bus_init import get_event_bus
 from ..components import HP, Name
-from ..events import Damage
 from ..message_log import MessageLog
+from ..combat import deal_damage
 
 
 @pytest.fixture(autouse=True)
 def initialize_globals():
     g.registry = tcod.ecs.Registry()
     g.simulation = Simulation()
-    g.event_bus = get_event_bus()
     g.message_log = MessageLog()
 
 
@@ -24,7 +22,8 @@ def initialize_globals():
 ])
 def test_basic_damage(hp: int, damage: int, expected_hp_left: int):
     target = g.registry.new_entity(components={HP: hp, Name: 'target'})
-    g.event_bus.publish(Damage(None, target, damage))
+
+    deal_damage(target, damage)
 
     try:
         assert target.components[HP] == expected_hp_left

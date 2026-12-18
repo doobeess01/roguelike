@@ -5,7 +5,6 @@ from .state_manager import StateManager
 from .keybindings_init import initialize_keybindings
 from . import states
 from .handle_tcod_event import handle_tcod_event
-from .event_bus_init import get_event_bus
 from .world_init import initialize_world
 from .ui_constants import CONSOLE_WIDTH, CONSOLE_HEIGHT
 
@@ -25,7 +24,6 @@ def main() -> None:
     initialize_keybindings() # Sets g.keybindings_handler
 
     initialize_world() # Sets g.registry, g.simulation, and g.message_log
-    g.event_bus = get_event_bus() # Sets g.event_bus
 
 
     with tcod.context.new(console=g.console, tileset=tileset, title="Roguelike", vsync=True) as g.context:

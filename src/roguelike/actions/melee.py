@@ -4,8 +4,8 @@ from .. import g
 from ..action import Impossible
 from .directional import Directional
 from ..components import Position, Attack, HP
-from ..events import Damage
 from ..damage_sources import MeleeAttack
+from ..combat import deal_damage
 from .. import colors
 
 
@@ -26,4 +26,4 @@ class Melee(Directional):
         dest = actor.components[Position] + self.direction
         target = list(g.registry.Q.all_of(components=[HP], tags=[dest]))[0]
         damage_amount = actor.components[Attack]
-        g.event_bus.publish(Damage(source=MeleeAttack(actor), target=target, amount=damage_amount))
+        deal_damage(target, damage_amount, MeleeAttack(actor))
