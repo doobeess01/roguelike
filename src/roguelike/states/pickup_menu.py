@@ -13,5 +13,5 @@ class PickUpMenu(ItemMenu):
             title="Pick up which?", 
             query=g.registry.Q.all_of(tags=[g.player().components[Position], IsItem]), 
             action=lambda item: PlayerDo(PickUp(item))(), 
-            no_items_text="You have nothing to drop.",
+            no_items_text="There are no items here.",
         )

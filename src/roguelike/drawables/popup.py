@@ -5,7 +5,7 @@ from .. import g
 from ..colors import WHITE, BLACK
 from ..drawable import Drawable
 from ..composite_drawable import CompositeDrawable
-from ..text import Text
+from ..text import Styled
 from ..ui_constants import POPUP_X, POPUP_Y
 from .text_box import TextBox
 from .main_game import MainGame
@@ -26,9 +26,9 @@ class PopupBox(Drawable):
 
 
 class Popup(CompositeDrawable):
-    def __init__(self, get_texts: Callable[[], list[Text]]):
+    def __init__(self, get_texts: Callable[[], list[Styled]]):
         texts = get_texts()
-        texts_max_width = max(len(text.text) for text in texts)
+        texts_max_width = max(len(text.content) for text in texts)
 
         super().__init__([
             MainGame(),

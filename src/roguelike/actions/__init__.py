@@ -9,4 +9,5 @@ __all__ = [
     'Wait',
     'Melee',
     'Drop',
+    'PickUp',
 ]

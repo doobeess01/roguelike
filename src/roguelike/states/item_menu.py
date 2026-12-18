@@ -8,7 +8,7 @@ from ..state import State
 from .plugins.menu import Menu, MenuOption
 from .. import drawables
 from ..state_transitions import PopState
-from ..text import Text
+from ..text import Styled
 from ..entity_tools import get_name
 
 
@@ -16,7 +16,7 @@ ItemAction = Callable[[Entity], None]
 
 
 def get_option_text_from_item(item: Entity): 
-    return Text(f"{get_name(item)}")
+    return Styled(f"{get_name(item)}")
 
 def get_options_from_items(action: ItemAction, items_query: BoundQuery) -> Iterable[MenuOption]:
     return map(lambda item: MenuOption(get_option_text_from_item(item), partial(action, item)), items_query)
@@ -35,5 +35,5 @@ class ItemMenu(State):
 
     def get_texts(self):
         if self.menu is not None:
-            return [Text(self.title), Text("")] + self.menu.get_texts()
-        return [Text(self.no_items_text)]
+            return [Styled(self.title), Styled("")] + self.menu.get_texts()
+        return [Styled(self.no_items_text)]

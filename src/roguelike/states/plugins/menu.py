@@ -1,6 +1,6 @@
 from collections.abc import Iterable, Callable
 from dataclasses import dataclass
-from ...text import Text
+from ...text import Styled
 
 
 type OnSelect = Callable[[], None]
@@ -8,7 +8,7 @@ type OnSelect = Callable[[], None]
 
 @dataclass
 class MenuOption:
-    text: Text
+    text: Styled
     on_select: OnSelect
 
 
@@ -36,4 +36,4 @@ class Menu:
         self.options[self.cursor].on_select()
 
     def get_texts(self):
-        return [Text(('> ' if i==self.cursor else '  ') + option.text.text, option.text.fg, option.text.bg) for i, option in enumerate(self.options)]
+        return [Styled('> ' if i==self.cursor else '  ', option.text) for i, option in enumerate(self.options)]

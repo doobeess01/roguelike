@@ -1,8 +1,9 @@
-from .text import Text
+from copy import copy
+from .text import Styled
 
 
 class Message:
-    def __init__(self, text: Text):
+    def __init__(self, text: Styled):
         self.text = text
         self.count = 1
     def __eq__(self, other: object):
@@ -12,7 +13,9 @@ class Message:
     @property
     def text_with_count(self):
         if self.count > 1:
-            return Text(self.text.text + f' (x{self.count})', self.text.fg, self.text.bg)
+            modified_text = copy(self.text)
+            modified_text.content.append(f' (x{self.count})')
+            return modified_text
         return self.text
 
 
@@ -21,7 +24,10 @@ class MessageLog:
         self.messages: list[Message] = []
 
     def log(self, text: str, fg: tuple[int,int,int] = (255,255,255), bg: tuple[int,int,int] = (0,0,0)):
-        message = Message(Text(text, fg=fg, bg=bg))
+        self.styled_log(Styled(text, fg=fg, bg=bg))
+
+    def styled_log(self, text: Styled):
+        message = Message(text)
         if self.messages:
             if message == self.messages[-1]:
                 self.messages[-1].count += 1

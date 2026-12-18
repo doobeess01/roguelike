@@ -3,7 +3,7 @@ import tcod.constants
 from .. import g
 from ..state import State
 from .plugins.menu import Menu, MenuOption
-from ..text import Text
+from ..text import Styled
 from .. import state_id
 from ..state_transitions import SwitchState
 from ..ui_constants import CONSOLE_WIDTH
@@ -12,8 +12,8 @@ from ..ui_constants import CONSOLE_WIDTH
 class MainMenu(State):
     def __init__(self):
         options: list[MenuOption] = [
-            MenuOption(Text('Start Game'), SwitchState(state_id.GAME)),
-            MenuOption(Text('Quit'), exit),
+            MenuOption(Styled('Start Game'), SwitchState(state_id.GAME)),
+            MenuOption(Styled('Quit'), exit),
         ]
         self.menu = Menu(options)
 
@@ -25,10 +25,10 @@ class MainMenu(State):
         options_x = 3
         options_y = 7
         options_spacing = 2
-        cursor_text = Text('-> ')
+        cursor_text = Styled('-> ')
         for i, option in enumerate(self.menu.options):
             if i == self.menu.cursor:
                 cursor_text.print(options_x, options_y+i*options_spacing)
-                option.text.print(options_x+len(cursor_text.text), options_y+i*options_spacing)
+                option.text.print(options_x+len(cursor_text), options_y+i*options_spacing)
             else:
                 option.text.print(options_x, options_y+i*options_spacing)
