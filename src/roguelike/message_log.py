@@ -1,4 +1,4 @@
-from copy import copy
+from copy import deepcopy
 from .text import Styled
 
 
@@ -13,7 +13,7 @@ class Message:
     @property
     def text_with_count(self):
         if self.count > 1:
-            modified_text = copy(self.text)
+            modified_text = deepcopy(self.text)
             modified_text.content.append(f' (x{self.count})')
             return modified_text
         return self.text

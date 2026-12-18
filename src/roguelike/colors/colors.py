@@ -1,8 +1,14 @@
-type Color = tuple[int,int,int]
+from typing import Final
+
+def rgb(hex_str: str) -> tuple[int, int, int]:
+    hex_str = hex_str.lstrip('#')
+    if len(hex_str) == 3:
+        hex_str = ''.join(c * 2 for c in hex_str)
+    return tuple(int(hex_str[i:i+2], 16) for i in (0, 2, 4)) # type: ignore
 
 
-WHITE: Color = (255, 255, 255)
-GRAY: Color = (150, 150, 150)
-BLACK: Color = (0,0,0)
+WHITE: Final = rgb("#ffffff")
+GRAY: Final = rgb("#707070")
+BLACK: Final = rgb("#000000")
 
-RED: Color = (255,0,0)
+RED: Final = rgb("#ff0000")
