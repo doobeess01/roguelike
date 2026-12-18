@@ -1,18 +1,15 @@
 from tcod.ecs import Entity
 
 from .. import g
-from ..state_transitions import PopState
+from ..state_transitions import SwitchState
+from .. import state_id
 from ..entity_tools import get_name, get_inventory
 from .item_menu import ItemMenu
 
 
-class ViewItem:
-    def __init__(self, item: Entity):
-        self.item = item
-
-    def __call__(self) -> None:
-        PopState()()
-        g.message_log.log(f'It seems to be a {get_name(self.item)}.')
+def view_item(item: Entity):
+    SwitchState(state_id.GAME)
+    g.message_log.log(f'It seems to be a {get_name(item)}.')
 
 
 class InventoryView(ItemMenu):
@@ -20,5 +17,6 @@ class InventoryView(ItemMenu):
         super().__init__(
             title="Examine which item?",
             query=get_inventory(g.player()),
-            action_type=ViewItem,
+            action=view_item,
+            no_items_text="You are carrying nothing."
         )

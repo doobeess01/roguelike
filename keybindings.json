@@ -45,5 +45,12 @@
     ],
     "open_inventory": [
         "i"
+    ],
+    "drop_item": [
+        "d"
+    ],
+    "pick_up_item": [
+        "g",
+        ","
     ]
 }

@@ -37,6 +37,8 @@ class Game(State):
     def __init__(self):
         actions: dict[str, Callable[[], None]] = {
             'open_inventory': PushState(state_id.INVENTORY_VIEW),
+            'pick_up_item': PushState(state_id.PICK_UP_MENU),
+            'drop_item': PushState(state_id.DROP_MENU),
 
             'wait': PlayerDo(Wait()),
             'north': Bump(Direction(0,-1)),

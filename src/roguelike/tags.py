@@ -1,7 +1,5 @@
 from typing import Final
 
-# Utility
-PendingDeletion: Final = 'IsDead'
 
 # Attributes
 IsPlayer: Final = 'IsPlayer'
