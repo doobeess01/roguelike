@@ -11,5 +11,4 @@ BlocksMovement: Final = 'BlocksMovement'
 IsHostile: Final = 'IsHostile'
 
 # Relations
-
 CarriedBy: Final = 'CarriedBy'

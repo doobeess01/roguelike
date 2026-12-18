@@ -1,11 +1,22 @@
 from dataclasses import dataclass
+from collections import defaultdict
+from tcod.ecs import Entity
 import tcod.camera
 
 from .. import g
 from ..drawable import Drawable
 from ..components import Position, Graphic, MapShape, Tiles
+from ..tags import IsItem
 from ..tiles import TILE_DATA
 from ..direction import direction_from_tuple
+
+
+def get_entity_render_priority(entity: Entity):
+    if IsItem in entity.tags:
+        return 1
+    elif g.is_player(entity):
+        return 3
+    return 2  # entity is an NPC
 
 
 @dataclass
@@ -32,7 +43,12 @@ class Map(Drawable):
 
         offset_from_camera = direction_from_tuple(camera_ij, ij=True)
 
+        cell_priorities: defaultdict[Position, int] = defaultdict(int)
+
         for entity in g.registry.Q.all_of(components=[Position, Graphic]):
-            rendered_pos = entity.components[Position] - offset_from_camera
-            graphic = entity.components[Graphic]
-            g.console.rgb[self.y:,self.x:][rendered_pos.y, rendered_pos.x] = graphic
+            true_pos = entity.components[Position]
+            if cell_priorities[true_pos] <= (priority := get_entity_render_priority(entity)):
+                cell_priorities[true_pos] = priority
+                rendered_pos = true_pos - offset_from_camera
+                graphic = entity.components[Graphic]
+                g.console.rgb[self.y:,self.x:][rendered_pos.y, rendered_pos.x] = graphic
