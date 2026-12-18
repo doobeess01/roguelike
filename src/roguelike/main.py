@@ -5,7 +5,7 @@ from .state_manager import StateManager
 from .keybindings_init import initialize_keybindings
 from . import states
 from .handle_tcod_event import handle_tcod_event
-from .world_init import initialize_world
+from .sandbox_world_init import initialize_world
 from .ui_constants import CONSOLE_WIDTH, CONSOLE_HEIGHT
 
 

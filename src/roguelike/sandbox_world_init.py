@@ -1,12 +1,38 @@
+import numpy as np
+
 import tcod.ecs
 
 from . import g
-from .components import Position, Graphic, Name, HP, Attack
+from .components import Position, Graphic, Name, HP, Attack, MapShape, Tiles
 from .tags import IsPlayer, IsActor, BlocksMovement, IsHostile, IsItem, CarriedBy
-from .map_init import generate_map
 from .simulation import Simulation
 from . import callbacks
 from .message_log import MessageLog
+from .tiles import TILE_ID
+
+
+MAP_WIDTH: int = 50
+MAP_HEIGHT: int = 50
+
+
+def generate_map():
+    shape = MapShape(height=MAP_HEIGHT, width=MAP_WIDTH)
+
+    tiles = np.full(shape, TILE_ID['wall'], dtype=np.uint8)
+    tiles[1:-1, 1:-1] = TILE_ID['floor']
+
+    tiles[14:25, 14:25] = TILE_ID['wall']
+    tiles[15:25, 15:24] = TILE_ID['floor']
+
+
+    map_ = g.registry.new_entity(
+        components={
+            MapShape: shape,
+            Tiles: tiles,
+        }
+    )
+
+    return map_
 
 
 def initialize_world():
@@ -31,7 +57,7 @@ def initialize_world():
     kobold = g.registry.new_entity(
         components={
             Name: 'kobold',
-            Position: Position(15,5, map_),
+            Position: Position(16,16, map_),
             Graphic: Graphic(ord('K'),(240,120,30)),
             HP: 6,
             Attack: 1,
