@@ -65,5 +65,5 @@ class Map(Drawable):
                 graphic = entity.components[Graphic]
                 g.console.rgb[self.y:,self.x:][rendered_pos.y, rendered_pos.x] = graphic
 
-        g.console.rgb[self.y:,self.x:][screen_slice]['fg'][not_visible] //= 2
-        g.console.rgb[self.y:,self.x:][screen_slice]['bg'][not_visible] //= 2
+        g.console.rgb[self.y:,self.x:][screen_slice]['fg'][not_visible] //= 3
+        g.console.rgb[self.y:,self.x:][screen_slice]['bg'][not_visible] //= 3

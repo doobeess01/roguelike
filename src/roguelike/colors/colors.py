@@ -8,7 +8,8 @@ def rgb(hex_str: str) -> tuple[int, int, int]:
 
 
 WHITE: Final = rgb("#ffffff")
-GRAY: Final = rgb("#707070")
+GRAY: Final = rgb("#4F4F4F")
+DARK_GRAY: Final = rgb("#272727")
 BLACK: Final = rgb("#000000")
 
 RED: Final = rgb("#ff0000")

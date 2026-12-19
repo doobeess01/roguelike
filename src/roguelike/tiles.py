@@ -5,8 +5,10 @@ from __future__ import annotations
 from typing import NamedTuple
 
 import numpy as np
+import numpy.typing as npt
 
 from .components import Graphic
+from . import colors
 
 
 GRAPHIC_DTYPE = np.dtype(
@@ -22,8 +24,8 @@ TILE_DTYPE = np.dtype(
     [
         ("name", np.object_),
         ("graphic", GRAPHIC_DTYPE),
-        ("walkable", np.bool),
-        ("transparent", np.bool),
+        ("walkable", np.bool_),
+        ("transparent", np.bool_),
     ]
 )
 """Tile data type."""
@@ -38,10 +40,10 @@ class NewTile(NamedTuple):
     transparent: bool = False
 
 
-TILE_DATA = np.array(
+TILE_DATA: npt.NDArray[np.void] = np.array(
     [
-        NewTile(name="wall", graphic=Graphic(ch=(ord("#")), fg=(150, 150, 150), bg=(0, 0, 0)), walkable=False, transparent=False),
-        NewTile(name="floor", graphic=Graphic(ch=(ord(".")), fg=(150, 150, 150), bg=(0, 0, 0)), walkable=True, transparent=True),
+        NewTile(name="wall", graphic=Graphic(ord("#"), *colors.tiles.WALL), walkable=False, transparent=False),
+        NewTile(name="floor", graphic=Graphic(ord("."), *colors.tiles.FLOOR), walkable=True, transparent=True),
     ],
     dtype=TILE_DTYPE,
 )

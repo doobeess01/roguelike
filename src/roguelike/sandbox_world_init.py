@@ -22,7 +22,7 @@ def generate_map():
     tiles = np.full(shape, TILE_ID['wall'], dtype=np.uint8)
     tiles[1:-1, 1:-1] = TILE_ID['floor']
 
-    tiles[0:8, 7] = TILE_ID['wall']
+    tiles[0:8, 5] = TILE_ID['wall']
 
     map_ = g.registry.new_entity(
         components={
