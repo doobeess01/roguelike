@@ -28,7 +28,7 @@ class PopupBox(Drawable):
 class Popup(CompositeDrawable):
     def __init__(self, get_texts: Callable[[], list[Styled]]):
         texts = get_texts()
-        texts_max_width = max(len(text.content) for text in texts)
+        texts_max_width = max(len(text) for text in texts)
 
         super().__init__([
             MainGame(),
