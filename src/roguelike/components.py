@@ -1,5 +1,7 @@
 from typing import TYPE_CHECKING, Any, Final, NamedTuple
+from enum import Enum, auto
 from typing_extensions import TypeForm
+from dataclasses import dataclass
 
 if TYPE_CHECKING:
     from tcod.ecs import Entity
@@ -57,3 +59,23 @@ Name: Final = ('Name', str)
 
 HP: Final = ('HP', int)
 Attack: Final = ('Attack', int)
+
+
+class Attitude(Enum):
+    HOSTILE = auto()
+    NEUTRAL = auto()
+
+
+@dataclass
+class AIState:
+    '''Base class for AI state.'''
+    pos: Position | None = None
+
+class Wandering(AIState):
+    '''AI state for when there is no currently or recently visible target.'''
+
+class Investigating(AIState):
+    '''AI state for investigating a noise.'''
+
+class Pursuing(AIState):
+    '''AI state for pursuing a target.'''

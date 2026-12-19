@@ -3,8 +3,8 @@ import numpy as np
 import tcod.ecs
 
 from . import g
-from .components import Position, Graphic, Name, HP, Attack, MapShape, Tiles
-from .tags import IsPlayer, IsActor, BlocksMovement, IsHostile, IsItem, CarriedBy
+from .components import Position, Graphic, Name, HP, Attack, MapShape, Tiles, Attitude
+from .tags import IsPlayer, IsActor, BlocksMovement, IsItem, CarriedBy
 from .simulation import Simulation
 from . import callbacks
 from .message_log import MessageLog
@@ -62,8 +62,9 @@ def initialize_world():
             Graphic: Graphic(ord('K'),(240,120,30)),
             HP: 6,
             Attack: 1,
+            Attitude: Attitude.HOSTILE,
         }, 
-        tags={IsActor, BlocksMovement, IsHostile}
+        tags={IsActor, BlocksMovement}
     )
 
     # Give the player some useless items
@@ -76,14 +77,14 @@ def initialize_world():
         tags={IsItem},
     )
     cool_stick.relation_tag[CarriedBy] = player
-    banana = g.registry.new_entity(
+    apple = g.registry.new_entity(
         components={
-            Name: 'banana',
-            Graphic: Graphic(ord('%'),(255,255,0)),
+            Name: 'apple',
+            Graphic: Graphic(ord('%'),(255,0,0)),
         },
         tags={IsItem},
     )
-    banana.relation_tag[CarriedBy] = player
+    apple.relation_tag[CarriedBy] = player
 
     update_fov(player.components[Position])
 

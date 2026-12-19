@@ -10,14 +10,13 @@ from .action import Action
 from .actions import Move, Melee, Wait
 from .direction import Direction
 from .pathfinding import find_path_to
-from .components import Position
-from .tags import IsHostile
+from .components import Position, Attitude
 
 
 def ai_choose_action(actor: Entity) -> Action:
     action: Action | None = None
 
-    if IsHostile in actor.tags:
+    if actor.components[Attitude] == Attitude.HOSTILE:
         actor_position = actor.components[Position]
         path_to_target = find_path_to(start=actor_position, dest=g.player().components[Position])
         if path_to_target:
