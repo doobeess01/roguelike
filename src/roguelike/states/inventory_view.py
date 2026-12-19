@@ -8,7 +8,7 @@ from .item_menu import ItemMenu
 
 
 def view_item(item: Entity):
-    SwitchState(state_id.GAME)
+    SwitchState(state_id.GAME)()
     g.message_log.log(f'It seems to be a {get_name(item)}.')
 
 
