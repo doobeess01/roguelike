@@ -54,7 +54,7 @@ def initialize_world():
         tags={IsPlayer, IsActor, BlocksMovement}
     )
 
-    # Add an NPC
+    # Add a hostile NPC
     kobold = g.registry.new_entity(
         components={
             Name: 'kobold',
@@ -63,6 +63,19 @@ def initialize_world():
             HP: 6,
             Attack: 1,
             Attitude: Attitude.HOSTILE,
+        }, 
+        tags={IsActor, BlocksMovement}
+    )
+
+    # Add a neutral NPC
+    ogre = g.registry.new_entity(
+        components={
+            Name: 'ogre',
+            Position: Position(8,3, map_),
+            Graphic: Graphic(ord('O'),(0,200,0)),
+            HP: 12,
+            Attack: 3,
+            Attitude: Attitude.NEUTRAL,
         }, 
         tags={IsActor, BlocksMovement}
     )
@@ -91,5 +104,6 @@ def initialize_world():
     g.simulation = Simulation()
     g.simulation.add_actor(player)
     g.simulation.add_actor(kobold)
+    g.simulation.add_actor(ogre)
 
     g.message_log = MessageLog()
