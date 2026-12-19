@@ -2,7 +2,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from tcod.ecs import Entity
-    from ..Direction import Direction
+    from ..direction import Direction
 
 from ..action import Action
 from ..components import Position
