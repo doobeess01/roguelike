@@ -5,7 +5,9 @@ if TYPE_CHECKING:
 
 from tcod.ecs import callbacks
 
+from . import g
 from .components import Position
+from .fov import update_fov
 
 
 def on_position_changed(entity: Entity, old: Position | None, new: Position | None):
@@ -15,6 +17,8 @@ def on_position_changed(entity: Entity, old: Position | None, new: Position | No
     if new is not None:
         entity.tags.add(new)
         entity.tags.add(new.map_)
+        if g.is_player(entity):
+            update_fov(new)
 
 
 def register_all():

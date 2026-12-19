@@ -9,10 +9,11 @@ from .simulation import Simulation
 from . import callbacks
 from .message_log import MessageLog
 from .tiles import TILE_ID
+from .fov import update_fov
 
 
-MAP_WIDTH: int = 50
-MAP_HEIGHT: int = 50
+MAP_WIDTH: int = 10
+MAP_HEIGHT: int = 10
 
 
 def generate_map():
@@ -21,9 +22,7 @@ def generate_map():
     tiles = np.full(shape, TILE_ID['wall'], dtype=np.uint8)
     tiles[1:-1, 1:-1] = TILE_ID['floor']
 
-    tiles[14:25, 14:25] = TILE_ID['wall']
-    tiles[15:25, 15:24] = TILE_ID['floor']
-
+    tiles[0:8, 7] = TILE_ID['wall']
 
     map_ = g.registry.new_entity(
         components={
@@ -45,7 +44,7 @@ def initialize_world():
     player = g.registry.new_entity(
         components={
             Name: 'player',
-            Position: Position(5,5, map_),
+            Position: Position(1,1, map_),
             Graphic: Graphic(ord('@'),(255,255,255)),
             HP: 10,
             Attack: 2,
@@ -57,7 +56,7 @@ def initialize_world():
     kobold = g.registry.new_entity(
         components={
             Name: 'kobold',
-            Position: Position(16,16, map_),
+            Position: Position(8,1, map_),
             Graphic: Graphic(ord('K'),(240,120,30)),
             HP: 6,
             Attack: 1,
@@ -83,6 +82,8 @@ def initialize_world():
         tags={IsItem},
     )
     banana.relation_tag[CarriedBy] = player
+
+    update_fov(player.components[Position])
 
     g.simulation = Simulation()
     g.simulation.add_actor(player)

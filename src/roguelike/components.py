@@ -1,9 +1,11 @@
 from typing import TYPE_CHECKING, Any, Final, NamedTuple
+from typing_extensions import TypeForm
 
 if TYPE_CHECKING:
     from tcod.ecs import Entity
 
 import numpy as np
+from numpy.typing import NDArray
 
 from .direction import Direction
 
@@ -47,8 +49,9 @@ class MapShape(NamedTuple):
     height: int
     width: int
 
-
-Tiles: Final = ('Tiles', np.ndarray)
+Tiles: Final = ('Tiles', TypeForm(NDArray[np.uint8]))
+Visible: Final = ('Visible', TypeForm(NDArray[np.bool_]))
+Remembered: Final = ('Remembered', TypeForm(NDArray[np.bool_]))
 
 Name: Final = ('Name', str)
 
