@@ -32,3 +32,5 @@ def is_player(entity: tcod.ecs.Entity) -> bool:
 simulation: Simulation
 
 message_log: MessageLog
+
+debug_omniscient: bool = False

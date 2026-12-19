@@ -35,6 +35,8 @@ def generate_map():
 
 
 def initialize_world():
+    g.debug_omniscient = True
+
     g.registry = tcod.ecs.Registry()
     callbacks.register_all()
 
