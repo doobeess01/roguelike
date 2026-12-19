@@ -22,16 +22,16 @@ def get_direction_towards_pos(start: Position, dest: Position) -> tuple[Directio
 
 
 def ai_choose_action(actor: Entity) -> Action:
-    action: Action | None = None
+    action_choices: dict[Action, int] = {}
 
     if actor.components[Attitude] == Attitude.HOSTILE:
         actor_position = actor.components[Position]
         direction, adjacent = get_direction_towards_pos(actor_position, g.player().components[Position])
         if direction is not None:
             if adjacent:
-                action = Melee(direction)
+                action_choices[Melee(direction)] = 100
             elif Move(direction).check(actor) is None:
-                action = Move(direction)
+                action_choices[Move(direction)] = 100
 
     else:
         possible_movements = [Direction(x, y) for x in (-1,0,1) for y in (-1,0,1) if (x,y) != (0,0)]
@@ -40,9 +40,10 @@ def ai_choose_action(actor: Entity) -> Action:
             direction = random.choice(possible_movements)
             possible_movements.remove(direction)
             if Move(direction).check(actor) is None:  # Destination square is occupied by neither a blocking entity nor a wall
-                action = Move(direction)
+                action_choices[Move(direction)] = 100
 
-    if action is None:
-        action = Wait()
+    action_choices[Wait()] = 0
 
-    return action
+    best_action = max(action_choices, key=lambda action: action_choices[action])
+
+    return best_action
