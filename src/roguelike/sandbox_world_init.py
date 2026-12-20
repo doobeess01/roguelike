@@ -35,7 +35,7 @@ def generate_map():
 
 
 def initialize_world():
-    g.debug_omniscient = True
+    #g.debug_omniscient = True
 
     g.registry = tcod.ecs.Registry()
     callbacks.register_all()
@@ -46,7 +46,7 @@ def initialize_world():
     player = g.registry.new_entity(
         components={
             Name: 'player',
-            Position: Position(1,1, map_),
+            Position: Position(1,8, map_),
             Graphic: Graphic(ord('@'),(255,255,255)),
             HP: 10,
             Attack: 2,
@@ -58,7 +58,7 @@ def initialize_world():
     kobold = g.registry.new_entity(
         components={
             Name: 'kobold',
-            Position: Position(8,1, map_),
+            Position: Position(6,8, map_),
             Graphic: Graphic(ord('K'),(240,120,30)),
             HP: 6,
             Attack: 1,
@@ -71,7 +71,7 @@ def initialize_world():
     ogre = g.registry.new_entity(
         components={
             Name: 'ogre',
-            Position: Position(8,3, map_),
+            Position: Position(5,8, map_),
             Graphic: Graphic(ord('O'),(0,200,0)),
             HP: 12,
             Attack: 3,

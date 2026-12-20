@@ -40,3 +40,4 @@ class Move(Directional):
 
     def _execute(self, actor: Entity):
         actor.components[Position] += self.direction
+        return 100 if not g.is_player(actor) else 50

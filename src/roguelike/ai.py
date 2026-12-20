@@ -39,12 +39,10 @@ def update_ai_state(actor: Entity) -> None:
                     ai_state.last_seen = recent_position
                     break
             if actor_position == ai_state.last_seen:
-                print('Wandering now...')
                 new_ai_state = Wandering()
         case Wandering():
             if actor.components[Attitude] == Attitude.HOSTILE and check_line_of_sight(actor_position, g.player().components[Position], map_):
                 new_ai_state = Pursuing(g.player())
-                print('Pursuing now!!')
         case _:
             pass
 

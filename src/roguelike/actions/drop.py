@@ -16,3 +16,4 @@ class Drop(ItemAction):
         del self.item.relation_tag[CarriedBy]
         self.item.components[Position] = actor.components[Position]
         g.message_log.log(f'You drop the {get_name(self.item)}.')
+        return 100

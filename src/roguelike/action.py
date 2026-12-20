@@ -14,11 +14,13 @@ class Action:
     def check(self, actor: Entity) -> Impossible | None:
         ...
 
-    def _execute(self, actor: Entity):
+    def _execute(self, actor: Entity) -> int:
+        '''Execute the action, returning the action cost.'''
         ...
 
-    def __call__(self, actor: Entity) -> Impossible | None:
+    def __call__(self, actor: Entity) -> Impossible | int:
+        '''Attempt to execute an action; if it fails, return an Impossible instance; if it succeeds, return the action cost (int).'''
         if (failure := self.check(actor)) is not None:
             return failure
 
-        self._execute(actor)
+        return self._execute(actor)

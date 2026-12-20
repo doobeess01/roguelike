@@ -27,3 +27,4 @@ class Melee(Directional):
         target = list(g.registry.Q.all_of(components=[HP], tags=[dest]))[0]
         damage_amount = actor.components[Attack]
         deal_damage(target, damage_amount, MeleeAttack(actor))
+        return 100

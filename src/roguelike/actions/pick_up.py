@@ -16,3 +16,4 @@ class PickUp(ItemAction):
         self.item.relation_tag[CarriedBy] = actor
         del self.item.components[Position]
         g.message_log.log(f'You pick up the {get_name(self.item)}.')
+        return 100
