@@ -3,8 +3,13 @@ from collections import deque
 from collections.abc import Iterable
 
 from .tags import IsPlayer
+from .components import RecentPositions
 from .ai import ai_choose_action
 from .action import Action
+
+
+def on_turn_start(actor: Entity):
+    actor.components[RecentPositions] = []
 
 
 class Simulation:
@@ -15,6 +20,8 @@ class Simulation:
     def advance(self):
         while True:
             actor = self.schedule.popleft()
+            on_turn_start(actor)
+
             action: Action | None = None
             if self._needs_external_input(actor):
                 if self.pending_action is not None:

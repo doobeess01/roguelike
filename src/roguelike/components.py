@@ -1,4 +1,5 @@
 from typing import TYPE_CHECKING, Any, Final, NamedTuple, Literal
+from collections import deque
 from enum import Enum, auto
 from typing_extensions import TypeForm
 from dataclasses import dataclass
@@ -12,11 +13,12 @@ from numpy.typing import NDArray
 from .direction import Direction
 
 
+@dataclass
 class Position:
-    def __init__(self, x: int, y: int, map_: Entity) -> None:
-        self.x = x
-        self.y = y
-        self.map_ = map_
+    x: int
+    y: int
+    map_: Entity
+
     def __eq__(self, other: Any) -> bool:
         if isinstance(other, Position):
             return self.x == other.x and self.y == other.y and self.map_ == other.map_
@@ -65,16 +67,20 @@ class Attitude(Enum):
     NEUTRAL = auto()
 
 
-@dataclass
 class AIState:
     '''Base class for AI state.'''
-    pos: Position | None = None
 
 class Wandering(AIState):
     '''AI state for when there is no currently or recently visible target.'''
-
-class Investigating(AIState):
-    '''AI state for investigating a noise.'''
+    def __init__(self, max_recent_length: int = 4):
+        self.recent: deque[Position] = deque()
+        self.max_recent_length = max_recent_length
 
 class Pursuing(AIState):
     '''AI state for pursuing a target.'''
+    def __init__(self, target: Entity):
+        self.target = target
+        self.last_seen = target.components[Position]
+
+
+RecentPositions: Final = ('RecentPositions', list[Position])
