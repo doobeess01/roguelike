@@ -1,5 +1,4 @@
 from typing import TYPE_CHECKING, Any, Final, NamedTuple, Literal
-from collections import deque
 from enum import Enum, auto
 from typing_extensions import TypeForm
 from dataclasses import dataclass
@@ -72,9 +71,6 @@ class AIState:
 
 class Wandering(AIState):
     '''AI state for when there is no currently or recently visible target.'''
-    def __init__(self, max_recent_length: int = 4):
-        self.recent: deque[Position] = deque()
-        self.max_recent_length = max_recent_length
 
 class Pursuing(AIState):
     '''AI state for pursuing a target.'''

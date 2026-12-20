@@ -13,6 +13,7 @@ from ..map_tools import get_tile
 from ..entity_tools import get_name, get_entities_at
 from ..tags import BlocksMovement
 from .. import colors
+from ..systems.movement import move_entity
 
 
 class Move(Directional):
@@ -39,5 +40,5 @@ class Move(Directional):
             return Move.BlockedByEntity(list(entities)[0])
 
     def _execute(self, actor: Entity):
-        actor.components[Position] += self.direction
+        move_entity(actor, actor.components[Position] + self.direction)
         return 100 if not g.is_player(actor) else 50

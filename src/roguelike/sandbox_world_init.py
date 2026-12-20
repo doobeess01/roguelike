@@ -3,7 +3,7 @@ import numpy as np
 import tcod.ecs
 
 from . import g
-from .components import Position, Graphic, Name, HP, Attack, MapShape, Tiles, Attitude
+from .components import Position, Graphic, Name, HP, Attack, MapShape, Tiles, Attitude, AIState, Wandering
 from .tags import IsPlayer, IsActor, BlocksMovement, IsItem, CarriedBy
 from .simulation import Simulation
 from . import callbacks
@@ -58,15 +58,17 @@ def initialize_world():
     kobold = g.registry.new_entity(
         components={
             Name: 'kobold',
-            Position: Position(6,8, map_),
+            Position: Position(6,1, map_),
             Graphic: Graphic(ord('K'),(240,120,30)),
             HP: 6,
             Attack: 1,
+            AIState: Wandering(),
             Attitude: Attitude.HOSTILE,
         }, 
         tags={IsActor, BlocksMovement}
     )
 
+    '''
     # Add a neutral NPC
     ogre = g.registry.new_entity(
         components={
@@ -79,7 +81,7 @@ def initialize_world():
         }, 
         tags={IsActor, BlocksMovement}
     )
-
+    '''
     # Give the player some useless items
 
     cool_stick = g.registry.new_entity(
@@ -104,6 +106,6 @@ def initialize_world():
     g.simulation = Simulation()
     g.simulation.add_actor(player)
     g.simulation.add_actor(kobold)
-    g.simulation.add_actor(ogre)
+    #g.simulation.add_actor(ogre)
 
     g.message_log = MessageLog()

@@ -32,8 +32,10 @@ def update_fov(pos: Position, clear: bool = False):
         map_.components[Remembered] |= map_.components[Visible]
 
 
-def check_line_of_sight(start: Position, end: Position, map_: Entity) -> bool:
+def check_line_of_sight(start: Position, end: Position) -> bool:
     '''Returns True if a Bresenham line between, but not including, two positions is unobstructed.'''
+    map_ = start.map_
+    assert start.map_ == end.map_
     line = bresenham(start.ij, end.ij)
     transparency = get_transparency(map_)
     for index in line[1:-1]:
