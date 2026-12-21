@@ -1,5 +1,5 @@
 from . import g
-from .state_ids import StateID
+from .state_id import StateID
 
 
 class SwitchState:

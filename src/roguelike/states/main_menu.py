@@ -6,7 +6,7 @@ from .plugins.menu import Menu, MenuOption
 from ..text import Styled
 from ..state_transitions import SwitchState
 from ..ui_constants import CONSOLE_WIDTH
-from ..state_ids import StateID
+from ..state_id import StateID
 from ..state_registry import register
 
 

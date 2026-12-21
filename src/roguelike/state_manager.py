@@ -1,6 +1,6 @@
 from .state import State
 from .state_registry import states_registry
-from .state_ids import StateID
+from .state_id import StateID
 
 
 class StateManager:

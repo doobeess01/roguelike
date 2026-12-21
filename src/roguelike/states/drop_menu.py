@@ -4,7 +4,7 @@ from .. import g
 from ..entity_tools import get_inventory
 from ..player_do import PlayerDo
 from ..actions import Drop
-from ..state_ids import StateID
+from ..state_id import StateID
 from ..state_registry import register
 
 

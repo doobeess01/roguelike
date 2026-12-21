@@ -7,7 +7,7 @@ from ..actions import Move, Wait, Melee
 from ..direction import Direction
 from ..player_do import PlayerDo 
 from .. import drawables
-from ..state_ids import StateID
+from ..state_id import StateID
 from ..state_registry import register
 
 

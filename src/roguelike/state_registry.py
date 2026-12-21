@@ -1,5 +1,5 @@
 from .state import State
-from .state_ids import StateID
+from .state_id import StateID
 from .states import load_states
 
 

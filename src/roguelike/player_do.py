@@ -1,6 +1,6 @@
 from . import g
 from .action import Action
-from .state_ids import StateID
+from .state_id import StateID
 from .state_transitions import SwitchState
 
 

@@ -4,7 +4,7 @@ from .. import g
 from ..state_transitions import SwitchState
 from ..entity_tools import get_name, get_inventory
 from .item_menu import ItemMenu
-from ..state_ids import StateID
+from ..state_id import StateID
 from ..state_registry import register
 
 
