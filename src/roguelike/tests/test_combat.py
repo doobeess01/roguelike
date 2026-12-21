@@ -6,7 +6,7 @@ from .. import g
 from ..simulation import Simulation
 from ..components import HP, Name
 from ..message_log import MessageLog
-from ..combat import deal_damage
+from ..systems.combat import deal_damage
 
 
 @pytest.fixture(autouse=True)

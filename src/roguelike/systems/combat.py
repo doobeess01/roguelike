@@ -1,11 +1,11 @@
 from tcod.ecs import Entity
 
-from . import g
-from .components import HP
-from .colors.messages import PLAYER_ATTACKS_NPC, NPC_ATTACKS_PLAYER, NPC_ATTACKS_NPC, ENTITY_DIED
-from .damage_source import DamageSource
-from .damage_sources import MeleeAttack
-from .entity_tools import get_name
+from .. import g
+from ..components import HP
+from ..colors.messages import PLAYER_ATTACKS_NPC, NPC_ATTACKS_PLAYER, NPC_ATTACKS_NPC, ENTITY_DIED
+from ..damage_source import DamageSource
+from ..damage_sources import MeleeAttack
+from ..entity_tools import get_name
 
 
 def deal_damage(target: Entity, amount: int, source: DamageSource | None = None):

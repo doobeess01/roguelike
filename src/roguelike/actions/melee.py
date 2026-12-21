@@ -5,7 +5,7 @@ from ..action import Impossible
 from .directional import Directional
 from ..components import Position, Attack, HP
 from ..damage_sources import MeleeAttack
-from ..combat import deal_damage
+from ..systems.combat import deal_damage
 from .. import colors
 
 
