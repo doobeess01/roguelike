@@ -1,5 +1,0 @@
-MAIN_MENU = 'main_menu'
-GAME = 'game'
-INVENTORY_VIEW = 'inventory_view'
-DROP_MENU = 'drop_menu'
-PICK_UP_MENU = 'pick_up_menu'

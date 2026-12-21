@@ -5,8 +5,11 @@ from ..components import Position
 from ..tags import IsItem
 from ..player_do import PlayerDo
 from ..actions import Take
+from ..state_registry import register
+from ..state_ids import StateID
 
 
+@register(StateID.TAKE_MENU)
 class TakeMenu(ItemMenu):
     def __init__(self):
         super().__init__(

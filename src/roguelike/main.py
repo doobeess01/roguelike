@@ -3,10 +3,10 @@ import tcod
 from . import g
 from .state_manager import StateManager
 from .keybindings_init import initialize_keybindings
-from . import states
 from .handle_tcod_event import handle_tcod_event
 from .sandbox_world_init import initialize_world
 from .ui_constants import CONSOLE_WIDTH, CONSOLE_HEIGHT
+from .state_ids import StateID
 
 
 def draw():
@@ -20,7 +20,7 @@ def main() -> None:
 
     g.console = tcod.console.Console(CONSOLE_WIDTH, CONSOLE_HEIGHT)
 
-    g.state_manager = StateManager(states.MainMenu())
+    g.state_manager = StateManager(StateID.MAIN_MENU)
     initialize_keybindings() # Sets g.keybindings_handler
 
     initialize_world() # Sets g.registry, g.simulation, and g.message_log

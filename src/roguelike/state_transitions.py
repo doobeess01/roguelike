@@ -1,8 +1,9 @@
 from . import g
+from .state_ids import StateID
 
 
 class SwitchState:
-    def __init__(self, state_id: str):
+    def __init__(self, state_id: StateID):
         self.state_id = state_id
 
     def __call__(self) -> None:
@@ -10,7 +11,7 @@ class SwitchState:
 
 
 class PushState:
-    def __init__(self, state_id: str):
+    def __init__(self, state_id: StateID):
         self.state_id = state_id
 
     def __call__(self) -> None:

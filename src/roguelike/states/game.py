@@ -2,12 +2,13 @@ from collections.abc import Callable
 
 from .. import g
 from ..state import State
-from .. import state_id
 from ..state_transitions import PushState
 from ..actions import Move, Wait, Melee
 from ..direction import Direction
 from ..player_do import PlayerDo 
 from .. import drawables
+from ..state_ids import StateID
+from ..state_registry import register
 
 
 class ActionDispatch:
@@ -31,14 +32,15 @@ class Bump(ActionDispatch):
 MOVE: Callable[[str], str] = lambda direction: 'move_'+direction
 
 
+@register(StateID.GAME)
 class Game(State):
     MOVE: Callable[[str], str] = lambda direction: 'move_'+direction
 
     def __init__(self):
         actions: dict[str, Callable[[], None]] = {
-            'open_inventory': PushState(state_id.INVENTORY_VIEW),
-            'pick_up_item': PushState(state_id.PICK_UP_MENU),
-            'drop_item': PushState(state_id.DROP_MENU),
+            'open_inventory': PushState(StateID.INVENTORY_VIEW),
+            'pick_up_item': PushState(StateID.TAKE_MENU),
+            'drop_item': PushState(StateID.DROP_MENU),
 
             'wait': PlayerDo(Wait()),
             'north': Bump(Direction(0,-1)),

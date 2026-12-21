@@ -2,16 +2,18 @@ from tcod.ecs import Entity
 
 from .. import g
 from ..state_transitions import SwitchState
-from .. import state_id
 from ..entity_tools import get_name, get_inventory
 from .item_menu import ItemMenu
+from ..state_ids import StateID
+from ..state_registry import register
 
 
 def view_item(item: Entity):
-    SwitchState(state_id.GAME)()
+    SwitchState(StateID.GAME)()
     g.message_log.log(f'It seems to be a {get_name(item)}.')
 
 
+@register(StateID.INVENTORY_VIEW)
 class InventoryView(ItemMenu):
     def __init__(self):
         super().__init__(

@@ -4,15 +4,17 @@ from .. import g
 from ..state import State
 from .plugins.menu import Menu, MenuOption
 from ..text import Styled
-from .. import state_id
 from ..state_transitions import SwitchState
 from ..ui_constants import CONSOLE_WIDTH
+from ..state_ids import StateID
+from ..state_registry import register
 
 
+@register(StateID.MAIN_MENU)
 class MainMenu(State):
     def __init__(self):
         options: list[MenuOption] = [
-            MenuOption(Styled('Start Game'), SwitchState(state_id.GAME)),
+            MenuOption(Styled('Start Game'), SwitchState(StateID.GAME)),
             MenuOption(Styled('Quit'), exit),
         ]
         self.menu = Menu(options)
