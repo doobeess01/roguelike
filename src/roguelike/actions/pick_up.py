@@ -8,7 +8,7 @@ from ..tags import CarriedBy
 from ..entity_tools import get_name
 
 
-class PickUp(ItemAction):
+class Take(ItemAction):
     def check(self, actor: Entity) -> Impossible | None:
         pass
 

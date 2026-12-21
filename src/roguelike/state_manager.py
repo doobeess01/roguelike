@@ -8,7 +8,7 @@ STATE_FACTORIES: dict[str, type[State]] = {
     state_id.GAME: states.Game,
     state_id.INVENTORY_VIEW: states.InventoryView,
     state_id.DROP_MENU: states.DropMenu,
-    state_id.PICK_UP_MENU: states.PickUpMenu,
+    state_id.PICK_UP_MENU: states.TakeMenu,
 }
 
 
