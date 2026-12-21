@@ -6,7 +6,7 @@ from ..tags import IsItem
 from ..player_do import PlayerDo
 from ..actions import Take
 from ..state_registry import register
-from ..state_ids import StateID
+from ..state_id import StateID
 
 
 @register(StateID.TAKE_MENU)
