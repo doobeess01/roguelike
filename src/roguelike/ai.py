@@ -35,9 +35,6 @@ def ai_choose_action(actor: Entity) -> Action:
                 elif Move(direction).check(actor) is None:
                     action_choices[Move(direction)] = 100
             else:
-                from . import g
-                from .entity_tools import get_name
-                g.message_log.log(f'{get_name(actor)} loses player...')
                 actor.components[AIState] = Wandering()
                 return ai_choose_action(actor)
 
