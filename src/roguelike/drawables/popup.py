@@ -20,7 +20,7 @@ class PopupBox(Drawable):
 
     def draw(self):
         g.console.draw_frame(self.x, self.y, self.width, self.height)
-        box = g.console.rgb[self.y:self.y+self.height+1, self.x:self.x+self.width+1]
+        box = g.console.rgb[self.y:self.y+self.height, self.x:self.x+self.width]
         box['fg'] = WHITE
         box['bg'] = BLACK
 
