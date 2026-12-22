@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING, Any, Final, NamedTuple, Literal
+from typing import TYPE_CHECKING, Any, Final, NamedTuple
 from enum import Enum, auto
 from typing_extensions import TypeForm
 from dataclasses import dataclass
@@ -29,7 +29,7 @@ class Position:
             return Position(self.x+other.x, self.y+other.y, self.map_)
         return NotImplemented
     def __sub__(self, other: Any):
-        differences: tuple[Literal[-1,0,1], Literal[-1,0,1]] = (self.x-other.x, self.y-other.y)
+        differences: tuple[int, int] = (self.x-other.x, self.y-other.y)
         if isinstance(other, Direction):
             return Position(*differences, self.map_)
         if isinstance(other, Position):

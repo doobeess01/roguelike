@@ -16,3 +16,6 @@ def get_entities_at(position: Position):
 
 def get_inventory(entity: Entity):
     return g.registry.Q.all_of(tags=[IsItem], relations=[(CarriedBy, entity)])
+
+def get_position(entity: Entity):
+    return entity.components[Position]

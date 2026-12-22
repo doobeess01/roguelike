@@ -18,3 +18,9 @@ class State:
     def execute_action(self, action_str: str):
         if self.actions.get(action_str, False):
             self.actions[action_str]()
+
+    def on_enter(self):
+        ...
+
+    def on_exit(self):
+        ...

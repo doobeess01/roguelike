@@ -7,3 +7,4 @@ class StateID(Enum):
     INVENTORY_VIEW = auto()
     DROP_MENU = auto()
     TAKE_MENU = auto()
+    DEBUG_SPECTATOR = auto()

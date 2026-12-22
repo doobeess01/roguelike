@@ -38,6 +38,8 @@ class Game(State):
 
     def __init__(self):
         actions: dict[str, Callable[[], None]] = {
+            'toggle_debug_spectator': PushState(StateID.DEBUG_SPECTATOR),
+
             'open_inventory': PushState(StateID.INVENTORY_VIEW),
             'pick_up_item': PushState(StateID.TAKE_MENU),
             'drop_item': PushState(StateID.DROP_MENU),
