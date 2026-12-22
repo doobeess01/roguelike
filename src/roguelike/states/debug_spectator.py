@@ -25,7 +25,7 @@ class DebugSpectator(State):
 
         self.pov: Position = g.player().components[Position]
 
-        drawable = drawables.Map(0,0,(CONSOLE_WIDTH,CONSOLE_HEIGHT), lambda: self.pov)
+        drawable = drawables.Map(0,0,(CONSOLE_HEIGHT,CONSOLE_WIDTH), lambda: self.pov)
 
         super().__init__(actions, drawable)
 

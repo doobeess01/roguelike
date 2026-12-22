@@ -31,10 +31,6 @@ class Map(Drawable):
     screen_shape: tuple[int, int]
     get_center: Callable[[], Position] = field(default_factory=lambda: partial(get_position, g.player()))
 
-    def __post_init__(self):
-        if self.get_center is None:
-            self.get_center = partial(get_position, g.player())
-
     def draw(self):
         # Render tiles
 
@@ -45,17 +41,17 @@ class Map(Drawable):
 
         center_ij = center_pos.ij
         camera_ij: tuple[int,int] = tcod.camera.get_camera(self.screen_shape, center_ij)
-        screen_slice, world_slice = tcod.camera.get_slices(self.screen_shape, map_shape, camera_ij)
+        screen_slices, world_slices = tcod.camera.get_slices(self.screen_shape, map_shape, camera_ij)
 
         visible = map_.components[Visible] if not g.debug_omniscient else np.ones(map_shape, dtype=bool)
         not_visible = ~visible
 
         remembered = map_.components[Remembered] if not g.debug_omniscient else np.ones(map_shape, dtype=bool)
 
-        g.console.rgb[self.y:,self.x:][screen_slice] = np.where(
-            remembered,
-            TILE_DATA["graphic"][map_.components[Tiles][world_slice]],
-            g.console.rgb[self.y:,self.x:][screen_slice]
+        g.console.rgb[self.y:,self.x:][screen_slices] = np.where(
+            remembered[world_slices],
+            TILE_DATA["graphic"][map_.components[Tiles][world_slices]],
+            g.console.rgb[self.y:,self.x:][screen_slices]
         )
 
         # Render entities
@@ -66,14 +62,17 @@ class Map(Drawable):
 
         for entity in g.registry.Q.all_of(components=[Position, Graphic]):
             true_pos = entity.components[Position]
+            rendered_pos = true_pos - offset_from_camera
+
             # Skip if not in FOV
-            if not visible[true_pos.ij]:
+            if not_visible[true_pos.ij]:
+                continue
+            if (not self.x <= rendered_pos.x <= self.x+self.screen_shape[1]) or (not self.x <= rendered_pos.y <= self.y+self.screen_shape[0]):
                 continue
             if cell_priorities[true_pos] <= (priority := get_entity_render_priority(entity)):
                 cell_priorities[true_pos] = priority
-                rendered_pos = true_pos - offset_from_camera
                 graphic = entity.components[Graphic]
                 g.console.rgb[self.y:,self.x:][rendered_pos.y, rendered_pos.x] = graphic
 
-        g.console.rgb[self.y:,self.x:][screen_slice]['fg'][not_visible] //= 3
-        g.console.rgb[self.y:,self.x:][screen_slice]['bg'][not_visible] //= 3
+        g.console.rgb[self.y:,self.x:][screen_slices]['fg'][not_visible[world_slices]] //= 3
+        g.console.rgb[self.y:,self.x:][screen_slices]['bg'][not_visible[world_slices]] //= 3

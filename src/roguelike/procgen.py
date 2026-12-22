@@ -17,9 +17,7 @@ def generate_layout(shape: tuple[int,int], level_number: int) -> NDArray[np.uint
 
 
 def generate_level(level_number: int) -> Entity:
-    # TODO: figure out rendering crash with larger maps
-    # shape = MapShape(random.randint(40, 80), random.randint(40, 80))
-    shape = MapShape(20, 20)
+    shape = MapShape(random.randint(40, 60), random.randint(40, 60))
 
     tiles = generate_layout(shape, level_number)
 
